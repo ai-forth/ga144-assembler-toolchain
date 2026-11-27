@@ -1,0 +1,106 @@
+---------------------------- 507 ----------------------------
+
+  @p b!
+    EAST
+
+  @p @p @p @p
+    3
+    0b111100
+    dup 2* 2* !p
+    call fetch
+  @p @p @p @p
+    3
+    0b111100
+    dup 2* 2* !p
+    call fetch
+  @p @p @p @p
+    3
+    0b111100
+    dup 2* 2* !p
+    call fetch
+
+: again
+  !b !b @b
+  and a! push
+  @+ !b unext
+  jump again
+
+  2/ call srcdst    \ MOVE
+  drop
+  .
+  call result
+
+  2/ call srcdst    \ ADD
+  +
+  .
+  call result
+
+  2/ call srcdst    \ SUB
+  - . + 
+  -
+  call result
+
+  2/ call srcdst    \ BIC
+  push - pop
+  and
+  call result
+
+  2/ call srcdst    \ XOR
+  or
+  .
+  call result
+
+  2/ call srcdst    \ ASR
+  drop 2* 2*
+  2/ 2/ 2/
+  call result
+
+  2/ call srcdst    \ ASL
+  drop 2*
+  .
+  call result
+
+  2/ call srcdst    \ CMPU
+  - . + 
+  -
+  .
+
+  2/ call srcdst    \ CMPS
+  - call oflip
+  call oflip
+  . + -
+
+  2/ call srcdst    \ CALL
+  push !b pop @p
+    026             \ [-sp]
+  call pushit
+
+  2* call ashr5     \ BRA
+  .
+  .
+  call dobra
+
+  2* call ashr5     \ BEQ
+  over
+  .
+  call conditional
+
+  2* call ashr5     \ BNE
+  over
+  .
+  call conditional
+
+  2* call ashr5     \ BLT
+  over @p and
+    0x10000
+  call rconditional
+
+\   2* call ashr5     \ BGE
+\   over @p and
+\     0x10000
+\   call rconditional
+
+  2/ call srcdst    \ EMIT
+  drop @p a!
+    NORTH
+  !

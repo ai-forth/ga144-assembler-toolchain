@@ -1,0 +1,35 @@
+TODO
+- should allow to cast from int <--> fixed point
+  (right now only allowed at the function boundary)
+- rethink key for cache (no mem-size, etc.)
+- other optimizations: dce, instr fetch, first order funcs
+- no need to use lock in cache.rkt
+
+FASTER PARTITIONER
+- infer each function first (see issue about racket)
+
+ISSUE ABOUT RACKET
+- incremental solving not working
+- branch debug
+
+MEMO
+- same VarDecl => same sym-place!!!
+
+BENCHMARKS
+* faster sqrt
+- matrix multiply
+- insertion sort
+- mergesort (function, recursion)
+- disparity
+- transpose
+- DP (activity scheduling)
+- fibonacci 
+- shortest path
+- MST
+- DFS, BFS
+- heap
+- blackscholes (float, log, exp)
+- FFT
+
+PARALLEL MODULE
+- (clone ast) is very confusing

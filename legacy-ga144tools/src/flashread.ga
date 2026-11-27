@@ -1,0 +1,75 @@
+include(ga144.hdr)
+
+define(READ_FOREVER, `')
+define(READ708, WEST)
+include(708out.hdr)
+
+PLOW(`WIRE', 706, WEST, EAST, EAST)
+
+---------------------------- 705 ----------------------------
+\ See block 1428 for ROM definitions
+\ For usage notes:
+\   https://mschuldt.github.io/www.colorforth.com/flash.htm
+\   http://ww1.microchip.com/downloads/en/DeviceDoc/25024C.pdf
+\ EVB001 note: check jumpers J20 and J26
+
+include(romSPI.hdr)
+
+    @p a!
+      EAST
+    @p b!
+      io
+    @p                      \ d (delay), always on stack
+      0
+: again
+    @p call cmd
+      eval(`0x90 << 10')    \ RDID
+    @p
+      0
+    call _8o
+    call _8o
+    call _8o
+    drop
+
+    call 16i
+    !
+
+    @p call cmd
+      eval(`0x03 << 10')    \ read
+    @p
+      0
+    call _8o
+    call _8o
+    call _8o
+    drop
+
+: readloop
+    call le16i
+    !
+    jump readloop
+
+: cmd   \ dn-d
+    call _select
+: 8!    \ dn-d
+    call _8o
+    drop ;
+
+: le16i   \ d-dw
+    call 8i
+    push
+    call 8i
+    2* 2* 2*
+    2* 2* 2*
+    2* 2*
+    pop or ;
+: 8i   \ d-dw
+    dup dup or
+    @p push
+      7
+    jump _ibits
+
+: 16i   \ d-dw
+    dup @p push
+      15
+    jump _ibits
+

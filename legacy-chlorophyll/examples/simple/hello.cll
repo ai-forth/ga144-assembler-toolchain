@@ -1,0 +1,6 @@
+void main() {
+  int@0 a;
+  int@1 b;
+  int@2 c;
+  c = 3 *@2 a *@2 b;
+}

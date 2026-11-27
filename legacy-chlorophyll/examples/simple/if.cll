@@ -1,0 +1,30 @@
+int@3 one() {
+  return 1;
+}
+
+int@3 two() {
+  return 2;
+}
+
+int@3 three() {
+  return 3;
+}
+
+void main() {
+  int@0 x;
+  int z;
+  int j;
+  
+  x = one();
+  z = three();
+  j = 4;
+  
+  if(j == 0) {
+    x = x +@1 two();
+  } else {
+    z = two() +@2 z;
+  }
+
+  out(x);
+  out(z);
+}
